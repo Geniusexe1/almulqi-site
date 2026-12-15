@@ -1389,5 +1389,19 @@
   "alt": "Pitching Drust to investors in a seminar room, microphone in hand, the deck's title slide on a screen beside a live-translation display.",
   "caption": null,
   "use": "now:drust"
+ },
+ "now-ee405-full": {
+  "kind": "video",
+  "w": 960,
+  "h": 540,
+  "avg": "#90938d",
+  "pos": [
+   50,
+   42
+  ],
+  "bytes": 8073074,
+  "alt": "Time-lapse of the rover completing its whole mission: driving through the walled course on a chequered floor, finding blocks, pressing the red button and handling the cubes with its arm.",
+  "caption": null,
+  "use": "now:ee405"
  }
 }

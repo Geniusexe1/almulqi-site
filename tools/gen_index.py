@@ -188,7 +188,7 @@ CAR = dict(
     cluster=[('car-bench', 'c1'), ('car-racing', 'c2'), ('car-line', 'c3')])
 
 # ROBONEXUS first: it is the one still running.
-BUNDLES = [ROBONEXUS, DRONE, CAR, CARICATURE]
+BUNDLES = [DRONE, CAR, CARICATURE]
 
 # Long enough that both rows still overflow a wide screen; a short row
 # parks with empty space at one end and looks broken.
@@ -252,8 +252,7 @@ HEAD = '''<!doctype html>
     </a>
     <nav class="site-nav" aria-label="Sections">
       <a href="#now" class="nav-keep">Now</a>
-      <a href="#done">Finished</a>
-      <a href="#work" class="nav-keep">Projects</a>
+      <a href="#done" class="nav-keep">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#journey">Journey</a>
       <a href="#contact" class="nav-keep">Contact</a>
@@ -282,6 +281,7 @@ TAIL = '''
 # in content.json, because it is markup rather than prose; the captions for it
 # are prose, so they live in content.json in the same order.
 NOW = [('robonexus', ['now-rbnx-drive', 'now-rbnx-gripper']),
+       ('ee405',     ['now-ee405-full']),
        ('fair',      []),
        ('urc',       []),
        ('drust',     ['now-drust-pitch'])]
@@ -290,8 +290,7 @@ NOW = [('robonexus', ['now-rbnx-drive', 'now-rbnx-gripper']),
 DONE = [('hackathon',  ['done-biped-sim', 'done-armwalker']),
         ('mechanical', ['done-bender']),
         ('relay',      ['yt:Zgy5C6R-VfY']),
-        ('angel',      ['now-angel-push', 'now-angel-move', 'now-angel-cart']),
-        ('ee405',      ['now-ee405-grasp', 'now-ee405-nav', 'done-ee405-press'])]
+        ('angel',      ['now-angel-push', 'now-angel-move', 'now-angel-cart'])]
 
 
 def ratio(name):
@@ -539,17 +538,21 @@ def main():
         <div class="skill reveal"><h3>Robotics &amp; autonomy</h3><ul>
           <li>ROS 1</li><li>ROS 2</li><li>Gazebo</li><li>URDF / xacro</li><li>SLAM</li>
           <li>Visual-inertial odometry (OpenVINS)</li><li>EKF sensor fusion</li><li>Nav2 (MPPI, A*)</li><li>PID control</li><li>TF</li>
-          <li>Forward / inverse kinematics</li><li>Imitation learning</li><li>Mesh networking (Rajant)</li></ul></div>
+          <li>Forward / inverse kinematics</li><li>Imitation learning</li><li>Mesh networking (Rajant)</li>
+          <li>LiDAR-inertial odometry (FAST-LIO2, COIN-LIO)</li><li>Signal-strength (RSSI) modelling</li><li>Motion planning</li><li>Camera&ndash;LiDAR fusion (EKF)</li><li>Voice-commanded missions</li></ul></div>
         <div class="skill reveal"><h3>Perception &amp; ML</h3><ul>
           <li>PyTorch</li><li>YOLO</li><li>OpenCV</li><li>Stereo depth</li><li>AprilTag</li><li>ArUco</li><li>Camera–IMU calibration (Kalibr)</li>
-          <li>Synthetic data (Unity Perception)</li><li>ONNX</li><li>TensorRT</li></ul></div>
+          <li>Synthetic data (Unity Perception)</li><li>ONNX</li><li>TensorRT</li><li>Pose estimation (YOLO)</li>
+          <li>LLM &amp; VLM task planning</li><li>LLM fine-tuning (Qwen3 4B)</li><li>Gaussian processes (online training)</li></ul></div>
         <div class="skill reveal"><h3>Programming</h3><ul>
           <li>Python</li><li>C</li><li>Bash</li><li>NumPy</li><li>Pandas</li><li>React</li></ul></div>
         <div class="skill reveal"><h3>Hardware</h3><ul>
           <li>Jetson Orin</li><li>Raspberry Pi 5</li><li>Hailo-8 AI HAT</li><li>ESP32</li><li>Arduino</li>
-          <li>RealSense depth cameras</li><li>Stepper &amp; servo drive</li><li>PX4 / MAVROS</li></ul></div>
+          <li>RealSense depth cameras</li><li>Stepper &amp; servo drive</li><li>PX4 / MAVROS</li><li>Angel Robotics PHACT actuators</li></ul></div>
         <div class="skill reveal"><h3>Design &amp; tooling</h3><ul>
           <li>SolidWorks</li><li>Fusion 360</li><li>Linux</li><li>Docker</li><li>Git</li><li>Unity</li></ul></div>
+        <div class="skill reveal"><h3>Fabrication</h3><ul>
+          <li>CNC machining</li><li>Lathe</li><li>Milling</li><li>Drilling</li><li>3D printing</li><li>Assembly &amp; wiring</li></ul></div>
         <div class="skill reveal"><h3>Also</h3><ul>
           <li>Networking</li><li>Self-hosted servers</li><li>Video editing</li><li>PC building</li></ul></div>
       </div>

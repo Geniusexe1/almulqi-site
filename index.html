@@ -45,8 +45,7 @@
     </a>
     <nav class="site-nav" aria-label="Sections">
       <a href="#now" class="nav-keep">Now</a>
-      <a href="#done">Finished</a>
-      <a href="#work" class="nav-keep">Projects</a>
+      <a href="#done" class="nav-keep">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#journey">Journey</a>
       <a href="#contact" class="nav-keep">Contact</a>
@@ -555,7 +554,7 @@
             </div>
             <p class="now-status"><span class="pulse" aria-hidden="true"></span>Through to the next stage. The competition is now in March 2027.</p>
             <p class="now-lead">A capture-the-flag robot that plays the first 45 seconds of every match on its own.</p>
-            <p class="now-body">The first prototype is built and driving. Every motor and both grippers are programmed, and the robot tracks its own position with OpenVINS visual-inertial odometry from a stereo camera and IMU, calibrated with Kalibr. I designed the robot and its URDF, built the Gazebo simulation it was developed in, and raised <strong>&#8361;6,000,000</strong> to fund it.</p>
+            <p class="now-body">The first prototype is built and driving. Every motor and both grippers are programmed, and the robot tracks its own position with OpenVINS visual-inertial odometry from a stereo camera and IMU, calibrated with Kalibr. I designed the robot and its URDF, built the Gazebo simulation it was developed in, and raised <strong>&#8361;6,000,000</strong> to fund it. <a href="projects/robonexus.html">Read the case study</a>.</p>
             <p class="now-next"><span>Next</span> Moving the mission-control code and motion planner from the simulation onto the robot, starting the second robot, and ordering sheet metal for the competition build.</p>
             <dl class="title-block">
               <div><dt>Team</dt><dd>KAIST Micro-Robotics club</dd></div>
@@ -583,6 +582,36 @@
         </picture>
       </span>
               <figcaption>A gripper closed on a competition flag</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="now-item reveal" aria-labelledby="now-ee405">
+          <div class="now-text">
+            <div class="now-head">
+              <h3 class="now-title" id="now-ee405">EE405</h3>
+              <span class="bundle-role">Course project</span>
+            </div>
+            <p class="now-status"><span class="pulse" aria-hidden="true"></span>Built end to end; two pieces left before the final grade.</p>
+            <p class="now-lead">A rover that takes a spoken mission, plans it from the skills it has, and carries it out on its own.</p>
+            <p class="now-body">A mecanum-wheeled rover with a six-axis arm. You give it a mission by voice; a language model turns it into a plan built from the skills the rover already has (I fine-tuned an open-weight model, Qwen3 4B, on 1,500 generated tasks and plans so it plans better for this rover), and a vision-language model helps it read the scene. YOLO finds objects and their poses, the arm grasps them with forward and inverse kinematics, and an EKF fuses the camera and LiDAR. The rover maps the course with SLAM and drives it with Nav2, which I retuned for its mecanum wheels: omnidirectional MPPI control, A* planning, and a speed cap hidden in the velocity smoother lifted from 0.26 to 0.6&nbsp;m/s. In the run shown, the mission was to stack the red cube on top of the blue cube, place the blue cube at the apple, then press the red button. I built it end to end, including the operator console. <a href="https://github.com/Geniusexe1/EE405-UGV" target="_blank" rel="noopener">Code on GitHub</a>.</p>
+            <p class="now-next"><span>Next</span> Perfecting the navigation, and dropping the cubes into the hole.</p>
+            <dl class="title-block">
+              <div><dt>Course</dt><dd>AI &amp; Vision for Robotics, Electronics Design Lab</dd></div>
+              <div><dt>Robot</dt><dd>Hiwonder JetRover, six-axis arm</dd></div>
+              <div><dt>Planning</dt><dd>Voice mission; fine-tuned Qwen3 4B over a skill library</dd></div>
+              <div><dt>Perception</dt><dd>YOLO (detection and pose), VLM, ArUco</dd></div>
+              <div><dt>Navigation</dt><dd>SLAM, Nav2 with MPPI and A*</dd></div>
+              <div><dt>Fusion</dt><dd>EKF, camera and LiDAR</dd></div>
+            </dl>
+          </div>
+          <div class="now-media" style="--sa:1.7778">
+            <figure class="now-tile" style="--a:1.7778">
+              <span class="shot" style="background-color:#90938d">
+                <video src="assets/video/now-ee405-full.mp4" poster="assets/video/now-ee405-full-poster.jpg"
+                       width="960" height="540" muted loop playsinline preload="none"
+                       aria-label="Time-lapse of the rover completing its whole mission: driving through the walled course on a chequered floor, finding blocks, pressing the red button and handling the cubes with its arm."></video>
+              </span>
+              <figcaption>The whole mission at 8&times; speed: red cube onto the blue, blue cube to the apple, then the red button</figcaption>
             </figure>
           </div>
         </article>
@@ -732,7 +761,7 @@
               <span class="bundle-role">FAIR Lab</span>
             </div>
             <p class="now-lead">Keeping a robot connected as it drives deep into a building, using other robots as radio relays.</p>
-            <p class="now-body">I built the whole relay stack. I set up a Rajant Cardinal mesh network, with Ackermann cars as the relays and the lab&rsquo;s chain robot as the client, programmed an obstacle-aware model of signal strength (RSSI), calibrated it against our own radios, and tested it on a hospital floor I imported into Gazebo. Getting the chain robot and the relays into one simulation meant bridging mismatched ROS and Gazebo versions; the relays reach their waypoints to within 2&ndash;8&nbsp;cm. My advisor added a Gaussian-process signal model, and together we moved the system from simulation onto the real robots. <a href="https://youtu.be/Zgy5C6R-VfY" target="_blank" rel="noopener">Watch it on the FAIR Lab YouTube channel</a>.</p>
+            <p class="now-body">I built the whole relay stack. I set up a Rajant Cardinal mesh network, with Ackermann cars as the relays and the lab&rsquo;s chain robot as the client, programmed an obstacle-aware model of signal strength (RSSI), calibrated it against our own radios, and tested it on a hospital floor I imported into Gazebo. Getting the chain robot and the relays into one simulation meant bridging mismatched ROS and Gazebo versions; the relays reach their waypoints to within 2&ndash;8&nbsp;cm. My advisor and I added a Gaussian-process signal model, with a live trainer I built that keeps improving it as the robots work, and together we moved the system from simulation onto the real robots. <a href="https://youtu.be/Zgy5C6R-VfY" target="_blank" rel="noopener">Watch it on the FAIR Lab YouTube channel</a>.</p>
             <dl class="title-block">
               <div><dt>Lab</dt><dd>Field AI and Robotics, KAIST</dd></div>
               <div><dt>Radios</dt><dd>Rajant Cardinal mesh</dd></div>
@@ -796,48 +825,6 @@
             </figure>
           </div>
         </article>
-        <article class="now-item reveal" aria-labelledby="done-ee405">
-          <div class="now-text">
-            <div class="now-head">
-              <h3 class="now-title" id="done-ee405">EE405</h3>
-              <span class="bundle-role">Course project</span>
-            </div>
-            <p class="now-lead">A rover with an arm that finds blocks, picks them up, and drives itself through a course.</p>
-            <p class="now-body">A mecanum-wheeled rover with a six-axis arm. The arm locates blocks by their ArUco markers and grasps them using forward and inverse kinematics. The rover maps the course with SLAM, then drives it with Nav2, which I retuned for its mecanum wheels: omnidirectional MPPI control, A* planning, and a speed cap hidden in the velocity smoother lifted from 0.26 to 0.6&nbsp;m/s.</p>
-            <dl class="title-block">
-              <div><dt>Course</dt><dd>AI &amp; Vision for Robotics, Electronics Design Lab</dd></div>
-              <div><dt>Robot</dt><dd>Hiwonder JetRover, six-axis arm</dd></div>
-              <div><dt>Perception</dt><dd>ArUco markers, FK/IK grasping</dd></div>
-              <div><dt>Navigation</dt><dd>SLAM, Nav2 with MPPI and A*</dd></div>
-            </dl>
-          </div>
-          <div class="now-media" style="--sa:4.1181">
-            <figure class="now-tile" style="--a:0.5625">
-              <span class="shot" style="background-color:#7a7e75">
-                <video src="assets/video/now-ee405-grasp.mp4" poster="assets/video/now-ee405-grasp-poster.jpg"
-                       width="540" height="960" muted loop playsinline preload="none"
-                       aria-label="A green six-axis arm on a mecanum rover reaching down to a table and closing its gripper on a small block marked with an ArUco tag."></video>
-              </span>
-              <figcaption>Grasping an ArUco-tagged block</figcaption>
-            </figure>
-            <figure class="now-tile" style="--a:1.7778">
-              <span class="shot" style="background-color:#8e8b88">
-                <video src="assets/video/now-ee405-nav.mp4" poster="assets/video/now-ee405-nav-poster.jpg"
-                       width="960" height="540" muted loop playsinline preload="none"
-                       aria-label="The rover driving itself through an S-shaped course of white panels on a chequered floor."></video>
-              </span>
-              <figcaption>Driving the course on its own</figcaption>
-            </figure>
-            <figure class="now-tile" style="--a:1.7778">
-              <span class="shot" style="background-color:#90938c">
-                <video src="assets/video/done-ee405-press.mp4" poster="assets/video/done-ee405-press-poster.jpg"
-                       width="960" height="540" muted loop playsinline preload="none"
-                       aria-label="The rover's arm reaching over a white box to press a red button, with a blue cube beside it."></video>
-              </span>
-              <figcaption>Pressing the button during a full run</figcaption>
-            </figure>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -851,31 +838,6 @@
         <span class="ref">2025&ndash;2026</span>
       </div>
       <div class="bundles">
-      <a class="bundle reveal" href="projects/robonexus.html">
-        <div>
-          <div class="project-head">
-            <h3 class="bundle-title">ROBONEXUS</h3>
-            <span class="bundle-role">Project lead</span><span class="bundle-now">Currently</span>
-          </div>
-          <p>A mecanum-wheeled robot for a CTF competition: secure flags on your side or steal your opponent's flags. The initial 45 seconds are autonomous. I designed the robot, built the simulation, and trained the flag detector on 5,000+ synthetic renders on Unity.</p>
-          <span class="more">Read the case study</span>
-        </div>
-        <div class="cluster">
-        <span class="shot c1" style="background-color:#dfe2d8">
-          <img src="assets/img/robot-iso.png" width="1700" height="1300"
-               alt="Three-quarter orthographic render of the ROBONEXUS robot: mecanum wheels, side panels, chain sprockets and the stereo camera, generated from its own URDF and CAD meshes." loading="lazy" decoding="async"
-               style="object-fit:contain;padding:6%">
-        </span>
-        <span class="shot c2" style="background-color:#524e53">
-          <img src="assets/video/robonexus-unity-poster.jpg" width="540" height="960"
-               alt="The Unity editor with the competition flag assets loaded, generating labelled training images." loading="lazy" decoding="async" style="object-position:50% 42%">
-        </span>
-        <span class="shot c3" style="background-color:#87858a">
-          <img src="assets/video/robonexus-sim-poster.jpg" width="1284" height="960"
-               alt="The robot simulation running, with coordinate frames and a planned path displayed." loading="lazy" decoding="async" style="object-position:50% 42%">
-        </span>
-        </div>
-      </a>
       <a class="bundle reveal" href="projects/autonomous-drone.html">
         <div>
           <div class="project-head">
@@ -983,17 +945,21 @@
         <div class="skill reveal"><h3>Robotics &amp; autonomy</h3><ul>
           <li>ROS 1</li><li>ROS 2</li><li>Gazebo</li><li>URDF / xacro</li><li>SLAM</li>
           <li>Visual-inertial odometry (OpenVINS)</li><li>EKF sensor fusion</li><li>Nav2 (MPPI, A*)</li><li>PID control</li><li>TF</li>
-          <li>Forward / inverse kinematics</li><li>Imitation learning</li><li>Mesh networking (Rajant)</li></ul></div>
+          <li>Forward / inverse kinematics</li><li>Imitation learning</li><li>Mesh networking (Rajant)</li>
+          <li>LiDAR-inertial odometry (FAST-LIO2, COIN-LIO)</li><li>Signal-strength (RSSI) modelling</li><li>Motion planning</li><li>Camera&ndash;LiDAR fusion (EKF)</li><li>Voice-commanded missions</li></ul></div>
         <div class="skill reveal"><h3>Perception &amp; ML</h3><ul>
           <li>PyTorch</li><li>YOLO</li><li>OpenCV</li><li>Stereo depth</li><li>AprilTag</li><li>ArUco</li><li>Camera–IMU calibration (Kalibr)</li>
-          <li>Synthetic data (Unity Perception)</li><li>ONNX</li><li>TensorRT</li></ul></div>
+          <li>Synthetic data (Unity Perception)</li><li>ONNX</li><li>TensorRT</li><li>Pose estimation (YOLO)</li>
+          <li>LLM &amp; VLM task planning</li><li>LLM fine-tuning (Qwen3 4B)</li><li>Gaussian processes (online training)</li></ul></div>
         <div class="skill reveal"><h3>Programming</h3><ul>
           <li>Python</li><li>C</li><li>Bash</li><li>NumPy</li><li>Pandas</li><li>React</li></ul></div>
         <div class="skill reveal"><h3>Hardware</h3><ul>
           <li>Jetson Orin</li><li>Raspberry Pi 5</li><li>Hailo-8 AI HAT</li><li>ESP32</li><li>Arduino</li>
-          <li>RealSense depth cameras</li><li>Stepper &amp; servo drive</li><li>PX4 / MAVROS</li></ul></div>
+          <li>RealSense depth cameras</li><li>Stepper &amp; servo drive</li><li>PX4 / MAVROS</li><li>Angel Robotics PHACT actuators</li></ul></div>
         <div class="skill reveal"><h3>Design &amp; tooling</h3><ul>
           <li>SolidWorks</li><li>Fusion 360</li><li>Linux</li><li>Docker</li><li>Git</li><li>Unity</li></ul></div>
+        <div class="skill reveal"><h3>Fabrication</h3><ul>
+          <li>CNC machining</li><li>Lathe</li><li>Milling</li><li>Drilling</li><li>3D printing</li><li>Assembly &amp; wiring</li></ul></div>
         <div class="skill reveal"><h3>Also</h3><ul>
           <li>Networking</li><li>Self-hosted servers</li><li>Video editing</li><li>PC building</li></ul></div>
       </div>

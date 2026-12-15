@@ -602,6 +602,17 @@
     24
    ],
    "alt": "Simulation of the grey biped walking, braking, standing, walking again, then sitting down and lifting both legs."
+  },
+  {
+   "src": "now/ee405-full-8x.mp4",
+   "name": "now-ee405-full",
+   "use": "now:ee405",
+   "trim": [
+    0,
+    50
+   ],
+   "height": 540,
+   "alt": "Time-lapse of the rover completing its whole mission: driving through the walled course on a chequered floor, finding blocks, pressing the red button and handling the cubes with its arm."
   }
  ]
 }

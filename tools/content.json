@@ -13,7 +13,7 @@
       "role": "Project lead",
       "status": "Through to the next stage. The competition is now in March 2027.",
       "summary": "A capture-the-flag robot that plays the first 45 seconds of every match on its own.",
-      "body": "The first prototype is built and driving. Every motor and both grippers are programmed, and the robot tracks its own position with OpenVINS visual-inertial odometry from a stereo camera and IMU, calibrated with Kalibr. I designed the robot and its URDF, built the Gazebo simulation it was developed in, and raised <strong>&#8361;6,000,000</strong> to fund it.",
+      "body": "The first prototype is built and driving. Every motor and both grippers are programmed, and the robot tracks its own position with OpenVINS visual-inertial odometry from a stereo camera and IMU, calibrated with Kalibr. I designed the robot and its URDF, built the Gazebo simulation it was developed in, and raised <strong>&#8361;6,000,000</strong> to fund it. <a href=\"projects/robonexus.html\">Read the case study</a>.",
       "next": "Moving the mission-control code and motion planner from the simulation onto the robot, starting the second robot, and ordering sheet metal for the competition build.",
       "specs": [
         "Team|KAIST Micro-Robotics club",
@@ -24,6 +24,25 @@
       "captions": [
         "First drive on its mecanum wheels",
         "A gripper closed on a competition flag"
+      ]
+    },
+    "ee405": {
+      "title": "EE405",
+      "role": "Course project",
+      "status": "Built end to end; two pieces left before the final grade.",
+      "summary": "A rover that takes a spoken mission, plans it from the skills it has, and carries it out on its own.",
+      "body": "A mecanum-wheeled rover with a six-axis arm. You give it a mission by voice; a language model turns it into a plan built from the skills the rover already has (I fine-tuned an open-weight model, Qwen3 4B, on 1,500 generated tasks and plans so it plans better for this rover), and a vision-language model helps it read the scene. YOLO finds objects and their poses, the arm grasps them with forward and inverse kinematics, and an EKF fuses the camera and LiDAR. The rover maps the course with SLAM and drives it with Nav2, which I retuned for its mecanum wheels: omnidirectional MPPI control, A* planning, and a speed cap hidden in the velocity smoother lifted from 0.26 to 0.6&nbsp;m/s. In the run shown, the mission was to stack the red cube on top of the blue cube, place the blue cube at the apple, then press the red button. I built it end to end, including the operator console. <a href=\"https://github.com/Geniusexe1/EE405-UGV\" target=\"_blank\" rel=\"noopener\">Code on GitHub</a>.",
+      "next": "Perfecting the navigation, and dropping the cubes into the hole.",
+      "specs": [
+        "Course|AI &amp; Vision for Robotics, Electronics Design Lab",
+        "Robot|Hiwonder JetRover, six-axis arm",
+        "Planning|Voice mission; fine-tuned Qwen3 4B over a skill library",
+        "Perception|YOLO (detection and pose), VLM, ArUco",
+        "Navigation|SLAM, Nav2 with MPPI and A*",
+        "Fusion|EKF, camera and LiDAR"
+      ],
+      "captions": [
+        "The whole mission at 8&times; speed: red cube onto the blue, blue cube to the apple, then the red button"
       ]
     },
     "fair": {
@@ -120,7 +139,7 @@
       "role": "FAIR Lab",
       "status": "",
       "summary": "Keeping a robot connected as it drives deep into a building, using other robots as radio relays.",
-      "body": "I built the whole relay stack. I set up a Rajant Cardinal mesh network, with Ackermann cars as the relays and the lab&rsquo;s chain robot as the client, programmed an obstacle-aware model of signal strength (RSSI), calibrated it against our own radios, and tested it on a hospital floor I imported into Gazebo. Getting the chain robot and the relays into one simulation meant bridging mismatched ROS and Gazebo versions; the relays reach their waypoints to within 2&ndash;8&nbsp;cm. My advisor added a Gaussian-process signal model, and together we moved the system from simulation onto the real robots. <a href=\"https://youtu.be/Zgy5C6R-VfY\" target=\"_blank\" rel=\"noopener\">Watch it on the FAIR Lab YouTube channel</a>.",
+      "body": "I built the whole relay stack. I set up a Rajant Cardinal mesh network, with Ackermann cars as the relays and the lab&rsquo;s chain robot as the client, programmed an obstacle-aware model of signal strength (RSSI), calibrated it against our own radios, and tested it on a hospital floor I imported into Gazebo. Getting the chain robot and the relays into one simulation meant bridging mismatched ROS and Gazebo versions; the relays reach their waypoints to within 2&ndash;8&nbsp;cm. My advisor and I added a Gaussian-process signal model, with a live trainer I built that keeps improving it as the robots work, and together we moved the system from simulation onto the real robots. <a href=\"https://youtu.be/Zgy5C6R-VfY\" target=\"_blank\" rel=\"noopener\">Watch it on the FAIR Lab YouTube channel</a>.",
       "next": "",
       "specs": [
         "Lab|Field AI and Robotics, KAIST",
@@ -149,25 +168,6 @@
         "Pushing off the floor",
         "Moving the cart",
         "On the hackathon floor"
-      ]
-    },
-    "ee405": {
-      "title": "EE405",
-      "role": "Course project",
-      "status": "",
-      "summary": "A rover with an arm that finds blocks, picks them up, and drives itself through a course.",
-      "body": "A mecanum-wheeled rover with a six-axis arm. The arm locates blocks by their ArUco markers and grasps them using forward and inverse kinematics. The rover maps the course with SLAM, then drives it with Nav2, which I retuned for its mecanum wheels: omnidirectional MPPI control, A* planning, and a speed cap hidden in the velocity smoother lifted from 0.26 to 0.6&nbsp;m/s.",
-      "next": "",
-      "specs": [
-        "Course|AI &amp; Vision for Robotics, Electronics Design Lab",
-        "Robot|Hiwonder JetRover, six-axis arm",
-        "Perception|ArUco markers, FK/IK grasping",
-        "Navigation|SLAM, Nav2 with MPPI and A*"
-      ],
-      "captions": [
-        "Grasping an ArUco-tagged block",
-        "Driving the course on its own",
-        "Pressing the button during a full run"
       ]
     }
   },
