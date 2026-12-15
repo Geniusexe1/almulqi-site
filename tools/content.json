@@ -7,7 +7,7 @@
   },
   "now": {
     "heading": "Currently",
-    "ref": "Updated October 2026",
+    "ref": "Updated December 2026",
     "robonexus": {
       "title": "ROBONEXUS",
       "role": "Project lead",
@@ -28,11 +28,100 @@
     },
     "fair": {
       "title": "FAIR Lab",
-      "role": "Research intern",
+      "role": "Research intern, winter &amp; spring",
+      "status": "",
+      "summary": "Moving on to drones: multi-agent systems and event cameras.",
+      "body": "This winter and spring I am back in the Field AI and Robotics Lab, now on drones, working with multi-agent systems and event cameras. Alongside the lab work I am developing an idea of my own: reading the vibration of a drone&rsquo;s motors through its IMU, to help inertial odometry.",
+      "next": "",
+      "specs": [
+        "Lab|Field AI and Robotics, KAIST",
+        "Platform|Drones",
+        "Topics|Multi-agent systems, event cameras",
+        "Own project|Motor vibration in the IMU, for inertial odometry"
+      ],
+      "captions": []
+    },
+    "urc": {
+      "title": "URC 2027",
+      "role": "Drone &amp; automation teams",
+      "status": "",
+      "summary": "KAIST&rsquo;s entry to the University Rover Challenge, where I am on both the drone and the automation sub-teams.",
+      "body": "On the automation side I own two autonomous tasks: typing a word on a keyboard with the rover&rsquo;s arm, and finding and fetching a rock hammer. My part is the pose estimation and motion planning, with an Intel RealSense camera on the gripper and a Jetson Orin NX.",
+      "next": "The field competition is in June 2027.",
+      "specs": [
+        "Competition|University Rover Challenge 2027",
+        "Sub-teams|Drone, automation",
+        "My tasks|Autonomous typing, hammer fetch",
+        "Perception|RealSense on the gripper, Orin NX"
+      ],
+      "captions": []
+    },
+    "drust": {
+      "title": "Drust",
+      "role": "Founder",
+      "status": "",
+      "summary": "A startup building drones that inspect the inside of steel tanks, where there is no GPS and no light.",
+      "body": "Ship tanks, boilers and tunnels are still inspected by people climbing inside, often after days of scaffolding. Drust flies a LiDAR-guided drone in instead, and returns to the same spots on every visit to track how rust spreads. I am building the first prototype now. <a href=\"drust/\">More on the Drust page</a>.",
+      "next": "",
+      "specs": [
+        "Positioning|BIEVR-LIO, LiDAR only",
+        "Prototype|P0: 40 cm, Jetson Orin Nano",
+        "Customers|Shipyards, power plants, tunnels",
+        "Stage|Pre-seed"
+      ],
+      "captions": [
+        "Pitching Drust to investors, December 2026"
+      ]
+    },
+    "facts": [
+      "KAIST &mdash; Mechanical + Electrical Engineering, expected Feb 2029",
+      "Micro-Robotics club (MR) since March 2025",
+      "KAIST Ambassador &mdash; presented KAIST back home in Saudi Arabia"
+    ]
+  },
+  "done": {
+    "heading": "Recently finished",
+    "ref": "Autumn 2026",
+    "hackathon": {
+      "title": "Door-opening biped",
+      "role": "Team lead, 100-Hour Hackathon pilot",
+      "status": "",
+      "summary": "A biped that walks, then sits down and uses its legs to open doors.",
+      "body": "Before opening its 100-Hour Hackathon, Roboticus ran a pilot with two test teams, one from SNU and one from KAIST. I led the KAIST team of four. It started as my idea for Arm Walker, a robot whose legs double as arms; short on time, we narrowed it to a biped that walks and opens doors by sitting down and reaching with its legs. It ran on eight of Angel Robotics&rsquo; PHACT motors and a Jetson AGX Orin. I designed the robot and its URDF, machined the aluminium parts on the CNC at KAIST&rsquo;s Idea Factory, and programmed the motors, while a teammate led the sim-to-real work. In simulation the learned walking policy fell 9 times in 1,440 trials. The real robot stood up using motions taught by hand, but it did not walk: we had cut the knee timing belt to length and joined it with a cable tie, and under load the tie stretched about 2&nbsp;mm and the belt skipped. About 60&ndash;70 hours of team time.",
+      "next": "",
+      "specs": [
+        "Program|Roboticus 100-Hour Hackathon, pilot",
+        "Team|Four, KAIST; I led it",
+        "Hardware|8 Angel Robotics PHACT motors, Jetson AGX Orin",
+        "Learning|MuJoCo MJX + PPO, 9 falls in 1,440 trials"
+      ],
+      "captions": [
+        "Walking, then sitting and lifting its legs, in simulation",
+        "The real robot, standing with motions taught by hand"
+      ]
+    },
+    "mechanical": {
+      "title": "Bending machine",
+      "role": "Basic Mechanical Practice",
+      "status": "",
+      "summary": "A small bending machine, machined by hand.",
+      "body": "For KAIST&rsquo;s Basic Mechanical Practice course I made a mini bending machine on the lathe, milling machine and CNC, and with the drill press. I used the same skills soon after to machine my own aluminium parts for Arm Walker.",
+      "next": "",
+      "specs": [
+        "Course|Basic Mechanical Practice, KAIST",
+        "Processes|Lathe, milling, CNC, drilling"
+      ],
+      "captions": [
+        "The bending machine in use"
+      ]
+    },
+    "relay": {
+      "title": "Relay network",
+      "role": "FAIR Lab",
       "status": "",
       "summary": "Keeping a robot connected as it drives deep into a building, using other robots as radio relays.",
-      "body": "I set up a Rajant Cardinal mesh network, with Ackermann cars as the relays and the lab&rsquo;s chain robot as the client. I programmed an obstacle-aware model of signal strength (RSSI), calibrated it against our own radios, and tested it on a hospital floor I imported into Gazebo. Getting the chain robot and the relays into one simulation meant bridging mismatched ROS and Gazebo versions; the relays now reach their waypoints to within 2&ndash;8&nbsp;cm.",
-      "next": "Making the relays move on their own, following the signal strength to keep the client connected.",
+      "body": "I built the whole relay stack. I set up a Rajant Cardinal mesh network, with Ackermann cars as the relays and the lab&rsquo;s chain robot as the client, programmed an obstacle-aware model of signal strength (RSSI), calibrated it against our own radios, and tested it on a hospital floor I imported into Gazebo. Getting the chain robot and the relays into one simulation meant bridging mismatched ROS and Gazebo versions; the relays reach their waypoints to within 2&ndash;8&nbsp;cm. My advisor added a Gaussian-process signal model, and together we moved the system from simulation onto the real robots. <a href=\"https://youtu.be/Zgy5C6R-VfY\" target=\"_blank\" rel=\"noopener\">Watch it on the FAIR Lab YouTube channel</a>.",
+      "next": "",
       "specs": [
         "Lab|Field AI and Robotics, KAIST",
         "Radios|Rajant Cardinal mesh",
@@ -40,8 +129,7 @@
         "Stack|ROS&nbsp;2, Gazebo, Docker on two NUCs"
       ],
       "captions": [
-        "Relays trailing the client through the simulated hospital",
-        "Where the link holds (blue) and drops (red)"
+        "The relay system, on the FAIR Lab YouTube channel"
       ]
     },
     "angel": {
@@ -78,17 +166,13 @@
       ],
       "captions": [
         "Grasping an ArUco-tagged block",
-        "Driving the course on its own"
+        "Driving the course on its own",
+        "Pressing the button during a full run"
       ]
-    },
-    "facts": [
-      "KAIST &mdash; Mechanical + Electrical Engineering, expected Feb 2029",
-      "Micro-Robotics club (MR) since March 2025",
-      "KAIST Ambassador &mdash; presented KAIST back home in Saudi Arabia"
-    ]
+    }
   },
   "work": {
-    "heading": "The work",
+    "heading": "Past projects",
     "ref": "2025&ndash;2026",
     "robonexus": {
       "title": "ROBONEXUS",

@@ -1313,5 +1313,81 @@
   "alt": "The assembled ROBONEXUS prototype driving across a tiled floor on its mecanum wheels, claws hanging from the chain loop.",
   "caption": null,
   "use": "now:robonexus"
+ },
+ "done-armwalker": {
+  "kind": "image",
+  "w": 412,
+  "h": 556,
+  "widths": [
+   412
+  ],
+  "avg": "#65605a",
+  "pos": [
+   50,
+   42
+  ],
+  "alt": "Arm Walker standing on two long aluminium arm-shaped legs with flat plate feet; a wooden body box carries the motors, wiring and controller.",
+  "caption": null,
+  "use": "done:hackathon"
+ },
+ "done-bender": {
+  "kind": "video",
+  "w": 540,
+  "h": 960,
+  "avg": "#827b72",
+  "pos": [
+   50,
+   42
+  ],
+  "bytes": 1290440,
+  "alt": "A hand working the lever of a small desktop bending machine: machined aluminium plates on spring-loaded steel posts, with blue printed dies.",
+  "caption": null,
+  "use": "done:mechanical"
+ },
+ "done-ee405-press": {
+  "kind": "video",
+  "w": 960,
+  "h": 540,
+  "avg": "#90938c",
+  "pos": [
+   50,
+   42
+  ],
+  "bytes": 1275302,
+  "alt": "The rover's arm reaching over a white box to press a red button, with a blue cube beside it.",
+  "caption": null,
+  "use": "done:ee405"
+ },
+ "done-biped-sim": {
+  "kind": "video",
+  "w": 1536,
+  "h": 960,
+  "avg": "#6b6f71",
+  "pos": [
+   50,
+   42
+  ],
+  "bytes": 2335725,
+  "alt": "Simulation of the grey biped walking, braking, standing, walking again, then sitting down and lifting both legs.",
+  "caption": null,
+  "use": "done:hackathon"
+ },
+ "now-drust-pitch": {
+  "kind": "image",
+  "w": 5712,
+  "h": 4284,
+  "widths": [
+   480,
+   960,
+   1920
+  ],
+  "avg": "#626e6e",
+  "pos": [
+   50,
+   42
+  ],
+  "alt": "Pitching Drust to investors in a seminar room, microphone in hand, the deck's title slide on a screen beside a live-translation display.",
+  "caption": null,
+  "use": "now:drust"
  }
 }

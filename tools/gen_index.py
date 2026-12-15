@@ -107,6 +107,17 @@ def poster(name, cls='', extra='', ratio=None):
 
 
 def cluster_item(name, cls):
+    if name.startswith('yt:'):
+        vid = name[3:]
+        inner = ('<span class="shot yt">\n'
+                 '                <iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s"\n'
+                 '                        loading="lazy" allowfullscreen\n'
+                 '                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>\n'
+                 '              </span>' % (vid, esc(cap)))
+        return ('<figure class="now-tile" style="--a:%.4f">\n'
+                '              %s\n'
+                '              <figcaption>%s</figcaption>\n'
+                '            </figure>' % (16 / 9, inner, cap))
     e = M[name]
     if e['kind'] == 'video':
         return poster(name, cls)
@@ -237,17 +248,14 @@ HEAD = '''<!doctype html>
 <header class="site-header">
   <div class="wrap">
     <a class="wordmark" href="/">
-      <svg class="axis-mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-        <path d="M3 15 V3" stroke="#3f9d4a" stroke-width="1.8"/>
-        <path d="M3 15 H15" stroke="#c0442f" stroke-width="1.8"/>
-        <circle cx="3" cy="15" r="1.8" fill="currentColor"/>
-      </svg>
       Abdullah Al Mulqi
     </a>
     <nav class="site-nav" aria-label="Sections">
-      <a href="#work" class="nav-keep">Work</a>
-      <a href="#journey">Journey</a>
+      <a href="#now" class="nav-keep">Now</a>
+      <a href="#done">Finished</a>
+      <a href="#work" class="nav-keep">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
       <a href="#contact" class="nav-keep">Contact</a>
       <a href="assets/cv/abdullah-al-mulqi-cv.pdf" class="nav-cv nav-keep" download>CV</a>
     </nav>
@@ -274,14 +282,39 @@ TAIL = '''
 # in content.json, because it is markup rather than prose; the captions for it
 # are prose, so they live in content.json in the same order.
 NOW = [('robonexus', ['now-rbnx-drive', 'now-rbnx-gripper']),
-       ('fair',      ['now-fair-relay', 'now-fair-margin']),
-       ('angel',     ['now-angel-push', 'now-angel-move', 'now-angel-cart']),
-       ('ee405',     ['now-ee405-grasp', 'now-ee405-nav'])]
+       ('fair',      []),
+       ('urc',       []),
+       ('drust',     ['now-drust-pitch'])]
+
+# The same layout for what is finished; text-only entries span the full width.
+DONE = [('hackathon',  ['done-biped-sim', 'done-armwalker']),
+        ('mechanical', ['done-bender']),
+        ('relay',      ['yt:Zgy5C6R-VfY']),
+        ('angel',      ['now-angel-push', 'now-angel-move', 'now-angel-cart']),
+        ('ee405',      ['now-ee405-grasp', 'now-ee405-nav', 'done-ee405-press'])]
+
+
+def ratio(name):
+    """Width/height of a Currently tile; YouTube embeds are 16:9."""
+    if name.startswith('yt:'):
+        return 16 / 9
+    return M[name]['w'] / M[name]['h']
 
 
 def now_tile(name, cap):
     """One captioned tile in a Currently media row. Each tile grows by its own
     aspect ratio, so every tile in a row is the same height and nothing crops."""
+    if name.startswith('yt:'):
+        vid = name[3:]
+        inner = ('<span class="shot yt">\n'
+                 '                <iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s"\n'
+                 '                        loading="lazy" allowfullscreen\n'
+                 '                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>\n'
+                 '              </span>' % (vid, esc(cap)))
+        return ('<figure class="now-tile" style="--a:%.4f">\n'
+                '              %s\n'
+                '              <figcaption>%s</figcaption>\n'
+                '            </figure>' % (16 / 9, inner, cap))
     e = M[name]
     if e['kind'] == 'video':
         inner = ('<span class="shot" style="background-color:%s">\n'
@@ -297,10 +330,10 @@ def now_tile(name, cap):
             '            </figure>' % (e['w'] / e['h'], inner, cap))
 
 
-def now_html():
+def now_html(items=None, sec='now'):
     out = []
-    for key, media in NOW:
-        k = 'now.%s.' % key
+    for key, media in (NOW if items is None else items):
+        k = '%s.%s.' % (sec, key)
         status = ('\n            <p class="now-status"><span class="pulse" aria-hidden="true"></span>@@%sstatus@@</p>' % k
                   if T(k + 'status') else '')
         nxt = ('\n            <p class="now-next"><span>Next</span> @@%snext@@</p>' % k
@@ -314,12 +347,14 @@ def now_html():
                                       for i, n in enumerate(media))
         # the row's total aspect ratio caps its width, so a row of tall
         # portrait clips does not grow taller than a row of wide ones
-        sa = sum(M[n]['w'] / M[n]['h'] for n in media)
+        sa = sum(ratio(n) for n in media)
+        media_div = ('\n          <div class="now-media" style="--sa:%.4f">\n            %s\n          </div>' % (sa, tiles)) if media else ''
+        cls = 'now-item reveal' + ('' if media else ' text-only')
         out.append(
-            '<article class="now-item reveal" aria-labelledby="now-{key}">\n'
+            '<article class="{cls}" aria-labelledby="{sec}-{key}">\n'
             '          <div class="now-text">\n'
             '            <div class="now-head">\n'
-            '              <h3 class="now-title" id="now-{key}">@@{k}title@@</h3>\n'
+            '              <h3 class="now-title" id="{sec}-{key}">@@{k}title@@</h3>\n'
             '              <span class="bundle-role">@@{k}role@@</span>\n'
             '            </div>{status}\n'
             '            <p class="now-lead">@@{k}summary@@</p>\n'
@@ -327,12 +362,9 @@ def now_html():
             '            <dl class="title-block">\n'
             '              {specs}\n'
             '            </dl>\n'
-            '          </div>\n'
-            '          <div class="now-media" style="--sa:{sa:.4f}">\n'
-            '            {tiles}\n'
-            '          </div>\n'
+            '          </div>{media_div}\n'
             '        </article>'.format(key=key, k=k, status=status, nxt=nxt,
-                                       specs=specs, sa=sa, tiles=tiles))
+                                       specs=specs, media_div=media_div, cls=cls, sec=sec))
     return '\n        '.join(out)
 
 
@@ -456,7 +488,7 @@ def main():
   <section class="section act-work" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="work-h">The work</h2>
+        <h2 id="work-h">@@work.heading@@</h2>
         <span class="ref">@@work.ref@@</span>
       </div>
       <div class="bundles">
@@ -482,6 +514,18 @@ def main():
       <ul class="now-facts reveal">
         @@now.facts|li@@
       </ul>
+    </div>
+  </section>
+
+  <section class="section act-dossier" id="done" aria-labelledby="done-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="done-h">@@done.heading@@</h2>
+        <span class="ref">@@done.ref@@</span>
+      </div>
+      <div class="now-list">
+        %s
+      </div>
     </div>
   </section>
 
@@ -552,7 +596,7 @@ def main():
         </ul>
       </div>
     </div>
-  </section>''' % (now_html(), life))
+  </section>''' % (now_html(), now_html(DONE, 'done'), life))
 
     A(TAIL)
 
