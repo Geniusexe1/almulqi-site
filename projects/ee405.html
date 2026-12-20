@@ -370,57 +370,57 @@
     <video src="../assets/video/ee405-mission.mp4" poster="../assets/video/ee405-mission-poster.jpg"
            width="960" height="540" muted loop playsinline preload="none"
            aria-label="Render of the robot model on the real arena map: it explores the three zones, plans, picks and places a cube, and returns home." style="background-color:#1d262c"></video>
-    <figcaption>A full mission on the real arena map and zone poses: explore, plan, execute, return.</figcaption>
+    <figcaption>End-to-end pipeline: voice command, explore, plan locally, go to the zones, perform and verify.</figcaption>
   </figure>
         <figure class="media reveal">
     <video src="../assets/video/ee405-rear.mp4" poster="../assets/video/ee405-rear-poster.jpg"
            width="960" height="540" muted loop playsinline preload="none"
            aria-label="Render of the robot with the lidar's 210-degree field of view in front and the wrist camera's cone facing backward, marking an obstacle behind it." style="background-color:#272a29"></video>
-    <figcaption>The wrist camera covers the lidar’s blind rear while driving.</figcaption>
+    <figcaption>Rear obstacle sensing: the travel pose orients the wrist camera backward, +83° horizontal coverage.</figcaption>
   </figure>
         <figure class="media reveal">
     <video src="../assets/video/ee405-holonomic.mp4" poster="../assets/video/ee405-holonomic-poster.jpg"
            width="960" height="540" muted loop playsinline preload="none"
            aria-label="Render of the mecanum robot driving and then strafing along its axes through a corridor." style="background-color:#202b34"></video>
-    <figcaption>Holonomic driving: one body axis on the path, never slow diagonals.</figcaption>
+    <figcaption>Axis-aligned holonomic motion: AxisAlignCritic (C++, MPPI) rotates ≤ 45° so a body axis follows the path.</figcaption>
   </figure>
         <figure class="media reveal">
     <video src="../assets/video/ee405-glance.mp4" poster="../assets/video/ee405-glance-poster.jpg"
            width="960" height="540" muted loop playsinline preload="none"
            aria-label="Render on the arena map: the robot passes each zone, captures an image from about 30 centimetres back and keeps driving." style="background-color:#1e2830"></video>
-    <figcaption>Pictures taken in passing, read by the vision model while it keeps driving.</figcaption>
+    <figcaption>Capture in passing, infer in parallel: Gemini processes each frame (2–10 s) while the robot drives on.</figcaption>
   </figure>
         <figure class="media reveal">
     <video src="../assets/video/ee405-calib.mp4" poster="../assets/video/ee405-calib-poster.jpg"
            width="960" height="540" muted loop playsinline preload="none"
            aria-label="Render replaying the 14 real calibration points: commanded and camera-measured fingertip positions with error vectors." style="background-color:#30393e"></video>
-    <figcaption>Calibration: the 14 real points, commanded against measured.</figcaption>
+    <figcaption>Uncorrected, commanded vs measured: the wrist camera measures the true fingertip position.</figcaption>
   </figure>
         <figure class="media reveal">
     <video src="../assets/video/ee405-droop.mp4" poster="../assets/video/ee405-droop-poster.jpg"
            width="960" height="540" muted loop playsinline preload="none"
            aria-label="Render of the commanded arm pose as a translucent ghost reaching the cube while the actual arm droops lower and misses." style="background-color:#273030"></video>
-    <figcaption>What a loose elbow does: commanded (ghost) against actual.</figcaption>
+    <figcaption>Uncompensated joint-3 droop; offset measured after each tightening: 7.6° → 3.7° → 2.6° → 4.6°.</figcaption>
   </figure>
         <figure class="media reveal " data-scrub>
     <picture>
-      <source type="image/avif" srcset="../assets/img/ee405-planner-chart-480.avif 480w, ../assets/img/ee405-planner-chart-960.avif 960w, ../assets/img/ee405-planner-chart-1920.avif 1920w" sizes="(max-width:900px) 92vw, 46vw">
-      <source type="image/webp" srcset="../assets/img/ee405-planner-chart-480.webp 480w, ../assets/img/ee405-planner-chart-960.webp 960w, ../assets/img/ee405-planner-chart-1920.webp 1920w" sizes="(max-width:900px) 92vw, 46vw">
-      <img src="../assets/img/ee405-planner-chart-960.jpg" srcset="../assets/img/ee405-planner-chart-480.jpg 480w, ../assets/img/ee405-planner-chart-960.jpg 960w, ../assets/img/ee405-planner-chart-1920.jpg 1920w" sizes="(max-width:900px) 92vw, 46vw"
-           width="1920" height="1080" alt="Chart comparing five planners on a 26-command exam: the fine-tuned Qwen3-4B passes 25 with 22 right first time, at 7.6 seconds per plan." loading="lazy" decoding="async"
-           style="background-color:#d9dcdd">
+      <source type="image/avif" srcset="../assets/img/ee405-render-480.avif 480w, ../assets/img/ee405-render-960.avif 960w, ../assets/img/ee405-render-1920.avif 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <source type="image/webp" srcset="../assets/img/ee405-render-480.webp 480w, ../assets/img/ee405-render-960.webp 960w, ../assets/img/ee405-render-1920.webp 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <img src="../assets/img/ee405-render-960.jpg" srcset="../assets/img/ee405-render-480.jpg 480w, ../assets/img/ee405-render-960.jpg 960w, ../assets/img/ee405-render-1920.jpg 1920w" sizes="(max-width:900px) 92vw, 46vw"
+           width="1920" height="1080" alt="3D render of the robot URDF reaching a rotated cube with a leaning tool, jaws square to the cube faces" loading="lazy" decoding="async"
+           style="background-color:#515b61">
     </picture>
-    <figcaption>The planner exam: five planners, 26 commands, each plan scored by simulating it.</figcaption>
+    <figcaption>Base and arm control: custom forward and inverse kinematics (no MoveIt), tool lean 0–50°.</figcaption>
   </figure>
         <figure class="media reveal " data-scrub>
     <picture>
-      <source type="image/avif" srcset="../assets/img/ee405-calib-chart-480.avif 480w, ../assets/img/ee405-calib-chart-960.avif 960w, ../assets/img/ee405-calib-chart-1920.avif 1920w" sizes="(max-width:900px) 92vw, 46vw">
-      <source type="image/webp" srcset="../assets/img/ee405-calib-chart-480.webp 480w, ../assets/img/ee405-calib-chart-960.webp 960w, ../assets/img/ee405-calib-chart-1920.webp 1920w" sizes="(max-width:900px) 92vw, 46vw">
-      <img src="../assets/img/ee405-calib-chart-960.jpg" srcset="../assets/img/ee405-calib-chart-480.jpg 480w, ../assets/img/ee405-calib-chart-960.jpg 960w, ../assets/img/ee405-calib-chart-1920.jpg 1920w" sizes="(max-width:900px) 92vw, 46vw"
-           width="1920" height="1080" alt="Chart of arm calibration error: arrows from commanded to measured fingertip positions for the loose and the tightened elbow, and the mean error before and after correction." loading="lazy" decoding="async"
-           style="background-color:#f1ebea">
+      <source type="image/avif" srcset="../assets/img/ee405-planner-chart-480.avif 480w, ../assets/img/ee405-planner-chart-960.avif 960w" sizes="(max-width:900px) 92vw, 46vw">
+      <source type="image/webp" srcset="../assets/img/ee405-planner-chart-480.webp 480w, ../assets/img/ee405-planner-chart-960.webp 960w" sizes="(max-width:900px) 92vw, 46vw">
+      <img src="../assets/img/ee405-planner-chart-960.jpg" srcset="../assets/img/ee405-planner-chart-480.jpg 480w, ../assets/img/ee405-planner-chart-960.jpg 960w" sizes="(max-width:900px) 92vw, 46vw"
+           width="1872" height="899" alt="Chart: plans passed out of 26 and seconds per plan for five planners; the fine-tuned qwen3:4b passes 25 of 26 in 7.6 s" loading="lazy" decoding="async"
+           style="background-color:#30393f">
     </picture>
-    <figcaption>Where the arm really lands, before and after the elbow was fixed.</figcaption>
+    <figcaption>Fine-tuned planner with plan validation: 25/26, 22 correct on the first call, 7.6 s mean, on the robot.</figcaption>
   </figure>
       </div>
     </div>
