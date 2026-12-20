@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE405 — Abdullah Al Mulqi</title>
+<meta name="description" content="A mecanum-wheeled mobile manipulator that takes a spoken mission, explores, plans with a fine-tuned 4B language model running on the robot, and carries the plan out with skills that check their own results. Project lead; full score in the final demo.">
+<link rel="canonical" href="https://almulqi.com/projects/ee405.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EE405 — a robot that plans with a language model on board">
+<meta property="og:description" content="Voice in, plan out, cubes moved. A fine-tuned Qwen3-4B planner on a Jetson, lidar docking to under 5 mm, an arm calibrated with its own camera, and a robot that notices when it has failed. Full score.">
+<meta property="og:image" content="https://almulqi.com/assets/og/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23e6e7e1'/><path d='M3 13V3h10' fill='none' stroke='%23151814' stroke-width='1.6'/><circle cx='11' cy='11' r='2' fill='%23855614'/></svg>">
+<link rel="stylesheet" href="../assets/css/site.css?v=924679a8d8">
+<script>
+/* Add js before first paint so animated content never flashes in and then
+   collapses. The timer is a failsafe: if site.js never runs (blocked, 404,
+   parse error) it strips the class again so the page is readable rather than
+   invisible. */
+(function(d){d.className+=' js';setTimeout(function(){
+  if(d.className.indexOf('js-ready')<0){d.classList.remove('js');}
+},2500);})(document.documentElement);
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="../">
+      Abdullah Al Mulqi
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../#work" class="nav-keep">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#record">Record</a>
+      <a href="../#contact" class="nav-keep">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="label lift" style="--delay:80ms"><a href="../#work" style="color:inherit">Work</a> / EE405 Electronics Design Lab / Autumn 2026</p>
+      <h1 class="lift" style="--delay:180ms">EE405</h1>
+      <p class="lede lift" style="--delay:300ms">
+        A mobile manipulator that takes a spoken mission, explores an arena, plans
+        with a language model running on the robot itself, and carries the plan out
+        with navigation and manipulation skills that check their own results. I led
+        the project and designed, built and tested the whole system. It scored full
+        marks in the final demo.
+      </p>
+
+      <dl class="case-meta lift" style="--delay:420ms">
+        <div><dt>My role</dt><dd>Project lead — designed, built and tested the full system; all of the code is mine</dd></div>
+        <div><dt>Course</dt><dd>EE405 Electronics Design Lab: AI for Robot Intelligence — Perception, Planning and Control, KAIST</dd></div>
+        <div><dt>Team</dt><dd>EE405 Team 5</dd></div>
+        <div><dt>Status</dt><dd>Finished. Full score in the final demo. <a href="https://youtu.be/aENl6vv12Lw" target="_blank" rel="noopener">Watch it</a> · <a href="https://github.com/Geniusexe1/EE405-UGV" target="_blank" rel="noopener">Code</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <figure class="media reveal " data-scrub>
+    <picture>
+      <source type="image/avif" srcset="../assets/img/ee405-button-480.avif 480w, ../assets/img/ee405-button-960.avif 960w, ../assets/img/ee405-button-1920.avif 1920w" sizes="(max-width:900px) 92vw, 80vw">
+      <source type="image/webp" srcset="../assets/img/ee405-button-480.webp 480w, ../assets/img/ee405-button-960.webp 960w, ../assets/img/ee405-button-1920.webp 1920w" sizes="(max-width:900px) 92vw, 80vw">
+      <img src="../assets/img/ee405-button-1920.jpg" srcset="../assets/img/ee405-button-480.jpg 480w, ../assets/img/ee405-button-960.jpg 960w, ../assets/img/ee405-button-1920.jpg 1920w" sizes="(max-width:900px) 92vw, 80vw"
+           width="1920" height="1080" alt="The green JetRover robot in a white-walled arena, its arm reaching over to press a red button on a white desk." loading="lazy" decoding="async"
+           style="background-color:#6d6b6a">
+    </picture>
+    <figcaption>The final demo: the robot pressing the button at the end of the first task. Every image on this page is from the real robot or rendered from its own URDF.</figcaption>
+  </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap case-body">
+
+      <div class="prose" data-scrub>
+
+        <h2 class="reveal">The problem</h2>
+        <p>
+          The arena has three zones. Each holds one of nine pictures and some of: a
+          red, a green and a blue cube, a button, and a box with a
+          <strong>36 × 38&nbsp;mm</strong> hole in its top. Everything is placed at
+          random. You speak a command — <em>“stack the cube at the cat on the cube at
+          the apple, then press the button”</em> — and the robot has to work out what
+          is where, decide what to do, and do it, with nobody touching it.
+        </p>
+        <p>
+          The robot is a Hiwonder JetRover: four mecanum wheels, a five-joint arm with
+          a depth camera on the wrist, a 2D lidar, and a Jetson Orin Nano with
+          <strong>8&nbsp;GB of memory shared between CPU and GPU</strong>. Everything
+          — navigation, perception, speech and the language model — has to fit on it.
+        </p>
+
+        <h2 class="reveal">What I built</h2>
+        <p>
+          A pipeline in five steps. The command is recorded on a laptop and
+          transcribed on the robot with whisper.cpp. The robot explores the three
+          zones and builds a world model. A planner turns the command and the world
+          model into a list of skill calls. The robot drives to the zones the plan
+          needs and docks precisely. Then it picks, places, stacks, presses and
+          inserts, checking each step before moving on.
+        </p>
+        <p>
+          Every capability is one skill behind one ROS 2 service interface — goto,
+          scan, pick, place, press — so the planner, the mission state machine, a
+          terminal and the control panel all drive the robot the same way. The rule
+          that holds it together: <strong>the language model only proposes plans</strong>.
+          Code checks every plan before the robot moves, and every skill checks its own
+          result.
+        </p>
+
+        <div class="figure-note reveal-x">
+          Out of the box, Nav2 ran at <b>0.2 m/s</b>, docking was off by up to
+          <b>4 cm and 17°</b>, the arm missed by <b>10–18 mm</b>, and a small model
+          accepted <b>3 wrong plans in 26</b>. At the end: <b>0.5 m/s</b>,
+          <b>under 5 mm and 0.6°</b>, <b>2.4 mm</b>, and <b>25 of 26</b> plans right.
+        </div>
+
+        <h2 class="reveal">Key technical decisions</h2>
+
+        <p><strong>A 4B language model, fine-tuned for this robot, running on the robot.</strong>
+          Off-the-shelf small models invented steps and accepted plans that could not
+          work. I wrote a planner that checks itself: a rule pass first (does
+          everything the command names exist?), then the model writes a plan, then a
+          validator <em>simulates</em> it step by step — where the robot is, what the
+          gripper holds, what stands on what — and compares the result with what was
+          asked. On top of that I fine-tuned <strong>Qwen3-4B</strong> with QLoRA on
+          <strong>5,000 plans</strong> generated from 32 command templates and 183
+          paraphrases, every label written by my rule planner and checked by the
+          validator. Quantised to 4 bits it is 2.5&nbsp;GB, loads on demand, and scores
+          <strong>25 of 26</strong> on my planner exam at <strong>7.6&nbsp;s per
+          plan</strong>. Generating that dataset ran thousands of commands through my
+          own rules and exposed three bugs in them, one of which froze the planner
+          forever.
+        </p>
+
+        <p><strong>The lidar cannot see behind the robot, so the arm camera looks back.</strong>
+          The arm’s column blocks the rear and the vendor filter throws away 184° of
+          every scan: the robot was blind behind while driving backwards and sideways.
+          When it drives, the arm now folds into a travel pose with the wrist depth
+          camera facing backward. A thin band of the depth image, −3° to +6° around the
+          horizontal so the floor can never count, becomes an obstacle cloud merged into
+          Nav2’s costmap with the lidar and the saved map: <strong>+83°</strong> of
+          coverage where there was none.
+        </p>
+
+        <p><strong>A hidden speed cap, and a base that should drive sideways.</strong>
+          Nav2 asked for 0.8&nbsp;m/s and the robot crawled. The vendor driver treats
+          its velocity topic as phone-app input and caps it at 0.2&nbsp;m/s. I re-routed
+          the commands through my own node, which keeps every mecanum wheel under its
+          measured 0.52&nbsp;m/s by scaling the whole command, and wrote a C++ critic for
+          the MPPI controller that turns the robot at most 45° so one of its axes
+          follows the path — the base does 0.54&nbsp;m/s along an axis but only 0.38
+          diagonally. Top speed went from <strong>0.2 to 0.5&nbsp;m/s</strong>, with
+          A* global planning and an omnidirectional MPPI controller.
+        </p>
+
+        <p><strong>Docking to millimetres by matching lidar scans.</strong>
+          The arm needs the robot within a few millimetres of a known spot; AMCL alone
+          was off by up to 4&nbsp;cm and once by 17°. When a zone is recorded, the robot
+          saves about a second of lidar scans. On arrival it creeps in, stops 4&nbsp;cm
+          short, and matches the live scan to the saved one with ICP in
+          move–stop–measure steps until it is within <strong>5&nbsp;mm and
+          0.6°</strong>, then re-anchors AMCL.
+        </p>
+
+        <div class="figure-note reveal-x">
+          A high match score is not proof. Replaying recorded scans with known offsets,
+          ICP reported <b>93–100% of points matched</b> with the back wall hidden by a
+          desk — and had recovered <b>nothing</b>. The robot now checks the wall is in
+          view before it trusts the match.
+        </div>
+
+        <p><strong>An arm calibrated with its own camera.</strong>
+          The arm does not land where its kinematics say. I wrote my own forward and
+          inverse kinematics and a guided calibration: the gripper hovers over a
+          1-, 2- or 3-cube stack and the wrist camera measures where the fingertip
+          really is. A 3D affine model plus a damped residual map, built from
+          <strong>14 points at three heights</strong>, corrects every pick, place and
+          press to <strong>2.4&nbsp;mm</strong> mean error.
+        </p>
+
+        <p><strong>The grab landed 3&nbsp;cm behind the cube, and it took a night to find out why.</strong>
+          The box height was wrong — fixing it made things worse. The battery was low —
+          charging it changed nothing. So I measured: objects of known size, the 30&nbsp;mm
+          cube top and the 38&nbsp;mm opening, imaged from six arm poses. They came out
+          39–46&nbsp;mm and 3–5&nbsp;cm apart from one pose to the next. A wrong focal
+          length did not fit the data; a shifted camera contradicted the desk
+          calibration; a camera pitched 11.5° fit everything — but the camera is bolted
+          on. The elbow was not: <strong>joint 3 had about 10° of play</strong>. Its
+          offset is now measured after every tightening and compensated in every arm
+          command and every joint reading.
+        </p>
+
+        <p><strong>Look from afar and keep driving.</strong>
+          Stopping at each zone, taking a picture and waiting for the vision model
+          wastes most of the exploration. The robot takes one frame of each zone from
+          about 30&nbsp;cm back as it passes and keeps driving while Gemini reads the
+          picture; a full close-up scan only happens where the plan first needs a zone.
+          Cubes are found locally by a YOLOv8-pose model with a pixel colour vote; I
+          fine-tuned it on <strong>1,462 synthetic arena views</strong> rendered with the
+          robot’s real camera geometry, taking it from 7 to 12 of 13 cubes correct on
+          real frames it never trained on.
+        </p>
+
+        <p><strong>A robot that notices when it has failed.</strong>
+          In the final demo a grab pushed the blue cube off the box instead of lifting
+          it. The camera no longer saw the cube, so for a moment the robot assumed it was
+          holding it — but the gripper servo reading said empty. It caught the
+          contradiction, said it would rescan, went back to where its world model last
+          saw the cube, searched, retried up to its limit of three, then gave up cleanly
+          and drove home. Every skill reports success and a reason; a failed step makes
+          the robot set down what it holds, rescan and re-plan, and anything it cannot
+          recover from ends with it home, explaining why.
+        </p>
+
+        <p><strong>Headless, with a console on the laptop.</strong>
+          With the language model loaded only about 260&nbsp;MB of memory stays free,
+          and a remote desktop, an editor server and the desktop environment on the
+          robot cost about 1.6&nbsp;GB. So the robot runs headless, and I built a
+          browser control panel on the laptop around a 64&nbsp;MB bridge on the robot:
+          the plan as step cards, a live map with every detected object, the latest
+          picture of each zone, voice in and out, teleoperation with a dead-man cut-off,
+          calibration, rosbag recording, per-module CPU and memory, terminals over SSH,
+          and a STOP that always works.
+        </p>
+
+        <p><strong>Simulation before hardware.</strong>
+          The battery drops about a volt per hour of arm work and the arm sags below
+          10&nbsp;V, so robot time was precious. I wrote a lightweight simulator — base,
+          lidar, servo arm, rendered depth camera, cube, button and hole physics — that
+          runs the unmodified navigation and mission code, and every change ran there
+          before it ran on the robot.
+        </p>
+
+        <h2 class="reveal">What it taught me</h2>
+        <p>
+          The recurring lesson was that <strong>a confident measurement can still be
+          wrong</strong>. A 93% scan match that recovered nothing. A lidar stall I blamed
+          on CPU load that was the lidar housing pressed against a desk. A week of
+          blaming the depth camera for an error that was a loose elbow. Each time the
+          fix was a second, independent measurement — not thinking harder about the
+          first one.
+        </p>
+        <p>
+          The other was to make every number honest. I kept a record of every change I
+          made to the vendor’s behaviour, with the reason and how to undo it, a log of
+          what was measured versus merely observed, and the demo video shows the failed
+          grab at 12× speed rather than cutting it out. The recovery is the part I am
+          proudest of.
+        </p>
+
+      </div>
+
+      <aside class="case-aside">
+        <div class="spec reveal">
+          <h3>Robot</h3>
+          <dl>
+            <div class="row"><dt>Platform</dt><span class="fill"></span><dd>Hiwonder JetRover</dd></div>
+            <div class="row"><dt>Drive</dt><span class="fill"></span><dd>4 × mecanum</dd></div>
+            <div class="row"><dt>Arm</dt><span class="fill"></span><dd>5 joints + gripper</dd></div>
+            <div class="row"><dt>Sensors</dt><span class="fill"></span><dd>2D lidar, wrist RGB-D</dd></div>
+            <div class="row"><dt>Compute</dt><span class="fill"></span><dd>Orin Nano 8 GB</dd></div>
+            <div class="row"><dt>Software</dt><span class="fill"></span><dd>ROS 2 Humble</dd></div>
+          </dl>
+        </div>
+        <div class="spec reveal">
+          <h3>Planning</h3>
+          <dl>
+            <div class="row"><dt>Model</dt><span class="fill"></span><dd>Qwen3-4B, QLoRA</dd></div>
+            <div class="row"><dt>Training set</dt><span class="fill"></span><dd>5,000 plans</dd></div>
+            <div class="row"><dt>On robot</dt><span class="fill"></span><dd>4-bit, 2.5 GB</dd></div>
+            <div class="row"><dt>Exam</dt><span class="fill"></span><dd>25 / 26</dd></div>
+            <div class="row"><dt>Per plan</dt><span class="fill"></span><dd>7.6 s</dd></div>
+          </dl>
+        </div>
+        <div class="spec reveal">
+          <h3>Navigation</h3>
+          <dl>
+            <div class="row"><dt>Stack</dt><span class="fill"></span><dd>Nav2, AMCL, MPPI</dd></div>
+            <div class="row"><dt>Top speed</dt><span class="fill"></span><dd>0.2 → 0.5 m/s</dd></div>
+            <div class="row"><dt>Docking</dt><span class="fill"></span><dd>&lt; 5 mm, &lt; 0.6°</dd></div>
+            <div class="row"><dt>Rear view</dt><span class="fill"></span><dd>+83°</dd></div>
+          </dl>
+        </div>
+        <div class="spec reveal">
+          <h3>Manipulation</h3>
+          <dl>
+            <div class="row"><dt>Kinematics</dt><span class="fill"></span><dd>my own IK / FK</dd></div>
+            <div class="row"><dt>Calibration</dt><span class="fill"></span><dd>14 points</dd></div>
+            <div class="row"><dt>Mean error</dt><span class="fill"></span><dd>2.4 mm</dd></div>
+            <div class="row"><dt>Hole</dt><span class="fill"></span><dd>36 × 38 mm</dd></div>
+          </dl>
+        </div>
+        <div class="spec reveal">
+          <h3>Result</h3>
+          <dl>
+            <div class="row"><dt>Final demo</dt><span class="fill"></span><dd>full score</dd></div>
+            <div class="row"><dt>Commits</dt><span class="fill"></span><dd>200+</dd></div>
+            <div class="row"><dt>Tests</dt><span class="fill"></span><dd>230+</dd></div>
+          </dl>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>The demo</h2>
+        <span class="ref"><a href="https://youtu.be/aENl6vv12Lw" target="_blank" rel="noopener">Full video, 10 min</a></span>
+      </div>
+      <div class="media-grid">
+        <figure class="media reveal">
+    <video src="../assets/video/ee405-demo-button.mp4" poster="../assets/video/ee405-demo-button-poster.jpg"
+           width="960" height="540" muted loop playsinline preload="none"
+           aria-label="The robot driving up to the button desk in the arena and pressing the red button with its arm." style="background-color:#6e6f6c"></video>
+    <figcaption>Task 1: deliver a cube to the zone named by the pictures, then press the button.</figcaption>
+  </figure>
+        <figure class="media reveal">
+    <video src="../assets/video/ee405-demo-hole.mp4" poster="../assets/video/ee405-demo-hole-poster.jpg"
+           width="960" height="540" muted loop playsinline preload="none"
+           aria-label="Close-up of the arm reaching for the blue cube on top of the box beside the hole; the gripper pushes the cube off instead of lifting it." style="background-color:#8c8981"></video>
+    <figcaption>Task 2: the grab that pushed the cube away. The robot noticed, rescanned, retried, and drove home.</figcaption>
+  </figure>
+        <figure class="media reveal " data-scrub>
+    <picture>
+      <source type="image/avif" srcset="../assets/img/ee405-box-480.avif 480w, ../assets/img/ee405-box-960.avif 960w, ../assets/img/ee405-box-1920.avif 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <source type="image/webp" srcset="../assets/img/ee405-box-480.webp 480w, ../assets/img/ee405-box-960.webp 960w, ../assets/img/ee405-box-1920.webp 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <img src="../assets/img/ee405-box-960.jpg" srcset="../assets/img/ee405-box-480.jpg 480w, ../assets/img/ee405-box-960.jpg 960w, ../assets/img/ee405-box-1920.jpg 1920w" sizes="(max-width:900px) 92vw, 46vw"
+           width="1920" height="1080" alt="Top-down view of the robot at the box zone, holding a blue cube above the box with the dark square opening in its top." loading="lazy" decoding="async"
+           style="background-color:#70706c">
+    </picture>
+    <figcaption>At the box: the opening is 36 × 38 mm for a 30 mm cube.</figcaption>
+  </figure>
+        <figure class="media reveal " data-scrub>
+    <picture>
+      <source type="image/avif" srcset="../assets/img/ee405-closeup-480.avif 480w, ../assets/img/ee405-closeup-960.avif 960w, ../assets/img/ee405-closeup-1920.avif 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <source type="image/webp" srcset="../assets/img/ee405-closeup-480.webp 480w, ../assets/img/ee405-closeup-960.webp 960w, ../assets/img/ee405-closeup-1920.webp 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <img src="../assets/img/ee405-closeup-960.jpg" srcset="../assets/img/ee405-closeup-480.jpg 480w, ../assets/img/ee405-closeup-960.jpg 960w, ../assets/img/ee405-closeup-1920.jpg 1920w" sizes="(max-width:900px) 92vw, 46vw"
+           width="1920" height="1080" alt="Close-up of the green arm's gripper coming down on a blue cube on the box top, with a horse picture behind." loading="lazy" decoding="async"
+           style="background-color:#9fa490">
+    </picture>
+    <figcaption>The moment before the push.</figcaption>
+  </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>How it works</h2>
+        <span class="ref">Rendered from the robot’s URDF</span>
+      </div>
+      <div class="media-grid">
+        <figure class="media reveal">
+    <video src="../assets/video/ee405-mission.mp4" poster="../assets/video/ee405-mission-poster.jpg"
+           width="960" height="540" muted loop playsinline preload="none"
+           aria-label="Render of the robot model on the real arena map: it explores the three zones, plans, picks and places a cube, and returns home." style="background-color:#1d262c"></video>
+    <figcaption>A full mission on the real arena map and zone poses: explore, plan, execute, return.</figcaption>
+  </figure>
+        <figure class="media reveal">
+    <video src="../assets/video/ee405-rear.mp4" poster="../assets/video/ee405-rear-poster.jpg"
+           width="960" height="540" muted loop playsinline preload="none"
+           aria-label="Render of the robot with the lidar's 210-degree field of view in front and the wrist camera's cone facing backward, marking an obstacle behind it." style="background-color:#272a29"></video>
+    <figcaption>The wrist camera covers the lidar’s blind rear while driving.</figcaption>
+  </figure>
+        <figure class="media reveal">
+    <video src="../assets/video/ee405-holonomic.mp4" poster="../assets/video/ee405-holonomic-poster.jpg"
+           width="960" height="540" muted loop playsinline preload="none"
+           aria-label="Render of the mecanum robot driving and then strafing along its axes through a corridor." style="background-color:#202b34"></video>
+    <figcaption>Holonomic driving: one body axis on the path, never slow diagonals.</figcaption>
+  </figure>
+        <figure class="media reveal">
+    <video src="../assets/video/ee405-glance.mp4" poster="../assets/video/ee405-glance-poster.jpg"
+           width="960" height="540" muted loop playsinline preload="none"
+           aria-label="Render on the arena map: the robot passes each zone, captures an image from about 30 centimetres back and keeps driving." style="background-color:#1e2830"></video>
+    <figcaption>Pictures taken in passing, read by the vision model while it keeps driving.</figcaption>
+  </figure>
+        <figure class="media reveal">
+    <video src="../assets/video/ee405-calib.mp4" poster="../assets/video/ee405-calib-poster.jpg"
+           width="960" height="540" muted loop playsinline preload="none"
+           aria-label="Render replaying the 14 real calibration points: commanded and camera-measured fingertip positions with error vectors." style="background-color:#30393e"></video>
+    <figcaption>Calibration: the 14 real points, commanded against measured.</figcaption>
+  </figure>
+        <figure class="media reveal">
+    <video src="../assets/video/ee405-droop.mp4" poster="../assets/video/ee405-droop-poster.jpg"
+           width="960" height="540" muted loop playsinline preload="none"
+           aria-label="Render of the commanded arm pose as a translucent ghost reaching the cube while the actual arm droops lower and misses." style="background-color:#273030"></video>
+    <figcaption>What a loose elbow does: commanded (ghost) against actual.</figcaption>
+  </figure>
+        <figure class="media reveal " data-scrub>
+    <picture>
+      <source type="image/avif" srcset="../assets/img/ee405-planner-chart-480.avif 480w, ../assets/img/ee405-planner-chart-960.avif 960w, ../assets/img/ee405-planner-chart-1920.avif 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <source type="image/webp" srcset="../assets/img/ee405-planner-chart-480.webp 480w, ../assets/img/ee405-planner-chart-960.webp 960w, ../assets/img/ee405-planner-chart-1920.webp 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <img src="../assets/img/ee405-planner-chart-960.jpg" srcset="../assets/img/ee405-planner-chart-480.jpg 480w, ../assets/img/ee405-planner-chart-960.jpg 960w, ../assets/img/ee405-planner-chart-1920.jpg 1920w" sizes="(max-width:900px) 92vw, 46vw"
+           width="1920" height="1080" alt="Chart comparing five planners on a 26-command exam: the fine-tuned Qwen3-4B passes 25 with 22 right first time, at 7.6 seconds per plan." loading="lazy" decoding="async"
+           style="background-color:#d9dcdd">
+    </picture>
+    <figcaption>The planner exam: five planners, 26 commands, each plan scored by simulating it.</figcaption>
+  </figure>
+        <figure class="media reveal " data-scrub>
+    <picture>
+      <source type="image/avif" srcset="../assets/img/ee405-calib-chart-480.avif 480w, ../assets/img/ee405-calib-chart-960.avif 960w, ../assets/img/ee405-calib-chart-1920.avif 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <source type="image/webp" srcset="../assets/img/ee405-calib-chart-480.webp 480w, ../assets/img/ee405-calib-chart-960.webp 960w, ../assets/img/ee405-calib-chart-1920.webp 1920w" sizes="(max-width:900px) 92vw, 46vw">
+      <img src="../assets/img/ee405-calib-chart-960.jpg" srcset="../assets/img/ee405-calib-chart-480.jpg 480w, ../assets/img/ee405-calib-chart-960.jpg 960w, ../assets/img/ee405-calib-chart-1920.jpg 1920w" sizes="(max-width:900px) 92vw, 46vw"
+           width="1920" height="1080" alt="Chart of arm calibration error: arrows from commanded to measured fingertip positions for the loose and the tightened elbow, and the mean error before and after correction." loading="lazy" decoding="async"
+           style="background-color:#f1ebea">
+    </picture>
+    <figcaption>Where the arm really lands, before and after the elbow was fixed.</figcaption>
+  </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="dim reveal"><span class="dim-value"><a href="autonomous-drone.html">Next — Autonomous drone</a></span></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span><a href="../">Abdullah Al Mulqi</a> — Daejeon, Korea</span>
+    <span class="rev">Drawn to scale. Every dimension on this site is measured.</span>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js?v=99a8ce1ca5" defer></script>
+</body>
+</html>

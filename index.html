@@ -585,36 +585,6 @@
             </figure>
           </div>
         </article>
-        <article class="now-item reveal" aria-labelledby="now-ee405">
-          <div class="now-text">
-            <div class="now-head">
-              <h3 class="now-title" id="now-ee405">EE405</h3>
-              <span class="bundle-role">Course project</span>
-            </div>
-            <p class="now-status"><span class="pulse" aria-hidden="true"></span>Built end to end; two pieces left before the final grade.</p>
-            <p class="now-lead">A rover that takes a spoken mission, plans it from the skills it has, and carries it out on its own.</p>
-            <p class="now-body">A mecanum-wheeled rover with a six-axis arm. You give it a mission by voice; a language model turns it into a plan built from the skills the rover already has (I fine-tuned an open-weight model, Qwen3 4B, on 1,500 generated tasks and plans so it plans better for this rover), and a vision-language model helps it read the scene. YOLO finds objects and their poses, the arm grasps them with forward and inverse kinematics, and an EKF fuses the camera and LiDAR. The rover maps the course with SLAM and drives it with Nav2, which I retuned for its mecanum wheels: omnidirectional MPPI control, A* planning, and a speed cap hidden in the velocity smoother lifted from 0.26 to 0.6&nbsp;m/s. In the run shown, the mission was to stack the red cube on top of the blue cube, place the blue cube at the apple, then press the red button. I built it end to end, including the operator console. <a href="https://github.com/Geniusexe1/EE405-UGV" target="_blank" rel="noopener">Code on GitHub</a>.</p>
-            <p class="now-next"><span>Next</span> Perfecting the navigation, and dropping the cubes into the hole.</p>
-            <dl class="title-block">
-              <div><dt>Course</dt><dd>AI &amp; Vision for Robotics, Electronics Design Lab</dd></div>
-              <div><dt>Robot</dt><dd>Hiwonder JetRover, six-axis arm</dd></div>
-              <div><dt>Planning</dt><dd>Voice mission; fine-tuned Qwen3 4B over a skill library</dd></div>
-              <div><dt>Perception</dt><dd>YOLO (detection and pose), VLM, ArUco</dd></div>
-              <div><dt>Navigation</dt><dd>SLAM, Nav2 with MPPI and A*</dd></div>
-              <div><dt>Fusion</dt><dd>EKF, camera and LiDAR</dd></div>
-            </dl>
-          </div>
-          <div class="now-media" style="--sa:1.7778">
-            <figure class="now-tile" style="--a:1.7778">
-              <span class="shot" style="background-color:#90938d">
-                <video src="assets/video/now-ee405-full.mp4" poster="assets/video/now-ee405-full-poster.jpg"
-                       width="960" height="540" muted loop playsinline preload="none"
-                       aria-label="Time-lapse of the rover completing its whole mission: driving through the walled course on a chequered floor, finding blocks, pressing the red button and handling the cubes with its arm."></video>
-              </span>
-              <figcaption>The whole mission at 8&times; speed: red cube onto the blue, blue cube to the apple, then the red button</figcaption>
-            </figure>
-          </div>
-        </article>
         <article class="now-item reveal text-only" aria-labelledby="now-fair">
           <div class="now-text">
             <div class="now-head">
@@ -693,6 +663,42 @@
         <span class="ref">Autumn 2026</span>
       </div>
       <div class="now-list">
+        <article class="now-item reveal" aria-labelledby="done-ee405">
+          <div class="now-text">
+            <div class="now-head">
+              <h3 class="now-title" id="done-ee405">EE405</h3>
+              <span class="bundle-role">Project lead, Electronics Design Lab</span>
+            </div>
+            <p class="now-lead">A rover that takes a spoken mission, plans it with a language model running on board, and carries it out on its own. Full score in the final demo.</p>
+            <p class="now-body">A Hiwonder JetRover: mecanum wheels, a five-joint arm with a depth camera on the wrist, a 2D lidar and a Jetson Orin Nano. You give it a mission by voice; it explores three zones, and a language model turns the mission into a plan built from the skills the rover has. I fine-tuned Qwen3-4B on 5,000 generated plans so it plans for this rover, and a validator simulates every plan before the robot moves: 25 of 26 right on my exam, 7.6&nbsp;s per plan, on the robot. YOLO with a colour vote finds the cubes, a vision-language model reads the pictures, and the arm grasps with my own inverse kinematics, calibrated with its own camera to 2.4&nbsp;mm. Nav2 is retuned for the mecanum base: omnidirectional MPPI with a critic I wrote, A* planning, and a speed cap in the vendor driver bypassed, 0.2 to 0.5&nbsp;m/s. It docks to under 5&nbsp;mm by matching lidar scans, sees behind itself with the wrist camera, and checks every step: in the demo a grab pushed the cube away, the robot caught the contradiction between camera and gripper, searched, retried three times and drove home. I led the project and built it end to end, including a browser console that lets it run headless. <a href="projects/ee405.html">Read the case study</a>, <a href="https://youtu.be/aENl6vv12Lw" target="_blank" rel="noopener">watch the demo</a>, or see the <a href="https://github.com/Geniusexe1/EE405-UGV" target="_blank" rel="noopener">code on GitHub</a>.</p>
+            <dl class="title-block">
+              <div><dt>Course</dt><dd>EE405 Electronics Design Lab: AI for Robot Intelligence, KAIST</dd></div>
+              <div><dt>Result</dt><dd>Full score in the final demo</dd></div>
+              <div><dt>Robot</dt><dd>Hiwonder JetRover, mecanum base, five-joint arm, Orin Nano</dd></div>
+              <div><dt>Planning</dt><dd>Voice mission; fine-tuned Qwen3-4B over a skill library, plan validator</dd></div>
+              <div><dt>Perception</dt><dd>YOLOv8-pose, colour vote, Gemini VLM</dd></div>
+              <div><dt>Navigation</dt><dd>SLAM, Nav2 with MPPI and A*, lidar ICP docking</dd></div>
+            </dl>
+          </div>
+          <div class="now-media" style="--sa:3.5556">
+            <figure class="now-tile" style="--a:1.7778">
+              <span class="shot" style="background-color:#90938d">
+                <video src="assets/video/now-ee405-full.mp4" poster="assets/video/now-ee405-full-poster.jpg"
+                       width="960" height="540" muted loop playsinline preload="none"
+                       aria-label="Time-lapse of the rover completing a whole mission: driving through the walled course on a chequered floor, finding blocks, pressing the red button and handling the cubes with its arm."></video>
+              </span>
+              <figcaption>A whole mission at 8&times; speed: red cube onto the blue, blue cube to the apple, then the red button</figcaption>
+            </figure>
+            <figure class="now-tile" style="--a:1.7778">
+              <span class="shot" style="background-color:#8c8981">
+                <video src="assets/video/ee405-demo-hole.mp4" poster="assets/video/ee405-demo-hole-poster.jpg"
+                       width="960" height="540" muted loop playsinline preload="none"
+                       aria-label="Close-up from the final demo: the arm reaches for the blue cube on top of the box and pushes it off instead of lifting it."></video>
+              </span>
+              <figcaption>Final demo: the grab that failed, and that the robot caught</figcaption>
+            </figure>
+          </div>
+        </article>
         <article class="now-item reveal" aria-labelledby="done-hackathon">
           <div class="now-text">
             <div class="now-head">
@@ -838,6 +844,42 @@
         <span class="ref">2025&ndash;2026</span>
       </div>
       <div class="bundles">
+      <a class="bundle reveal" href="projects/ee405.html">
+        <div>
+          <div class="project-head">
+            <h3 class="bundle-title">Mobile manipulator</h3>
+            <span class="bundle-role">EE405, project lead</span>
+          </div>
+          <p>A mecanum rover with an arm that takes a spoken mission, explores, and plans with a language model running on its own Jetson: Qwen3-4B, fine-tuned on 5,000 generated plans, with a validator that simulates every plan first. Docks to under 5&nbsp;mm by matching lidar scans, sees behind itself with its wrist camera, and notices when it has failed. Full score in the final demo.</p>
+          <span class="more">Read the case study</span>
+        </div>
+        <div class="cluster">
+        <span class="shot c1" style="background-color:#6d6b6a">
+        <picture>
+          <source type="image/avif" srcset="assets/img/ee405-button-480.avif 480w, assets/img/ee405-button-960.avif 960w, assets/img/ee405-button-1920.avif 1920w" sizes="(max-width:900px) 90vw, 42vw">
+          <source type="image/webp" srcset="assets/img/ee405-button-480.webp 480w, assets/img/ee405-button-960.webp 960w, assets/img/ee405-button-1920.webp 1920w" sizes="(max-width:900px) 90vw, 42vw">
+          <img src="assets/img/ee405-button-960.jpg" srcset="assets/img/ee405-button-480.jpg 480w, assets/img/ee405-button-960.jpg 960w, assets/img/ee405-button-1920.jpg 1920w" sizes="(max-width:900px) 90vw, 42vw"
+               width="1920" height="1080" alt="The green JetRover robot in a white-walled arena, its arm pressing a red button on a white desk." loading="lazy" decoding="async" style="object-position:30% 55%">
+        </picture>
+      </span>
+        <span class="shot c2" style="background-color:#9fa490">
+        <picture>
+          <source type="image/avif" srcset="assets/img/ee405-closeup-480.avif 480w, assets/img/ee405-closeup-960.avif 960w, assets/img/ee405-closeup-1920.avif 1920w" sizes="(max-width:900px) 90vw, 42vw">
+          <source type="image/webp" srcset="assets/img/ee405-closeup-480.webp 480w, assets/img/ee405-closeup-960.webp 960w, assets/img/ee405-closeup-1920.webp 1920w" sizes="(max-width:900px) 90vw, 42vw">
+          <img src="assets/img/ee405-closeup-960.jpg" srcset="assets/img/ee405-closeup-480.jpg 480w, assets/img/ee405-closeup-960.jpg 960w, assets/img/ee405-closeup-1920.jpg 1920w" sizes="(max-width:900px) 90vw, 42vw"
+               width="1920" height="1080" alt="Close-up of the arm's gripper coming down on a blue cube on the box top, a horse picture behind." loading="lazy" decoding="async" style="object-position:50% 42%">
+        </picture>
+      </span>
+        <span class="shot c3" style="background-color:#515b61">
+        <picture>
+          <source type="image/avif" srcset="assets/img/ee405-render-480.avif 480w, assets/img/ee405-render-960.avif 960w, assets/img/ee405-render-1920.avif 1920w" sizes="(max-width:900px) 90vw, 42vw">
+          <source type="image/webp" srcset="assets/img/ee405-render-480.webp 480w, assets/img/ee405-render-960.webp 960w, assets/img/ee405-render-1920.webp 1920w" sizes="(max-width:900px) 90vw, 42vw">
+          <img src="assets/img/ee405-render-960.jpg" srcset="assets/img/ee405-render-480.jpg 480w, assets/img/ee405-render-960.jpg 960w, assets/img/ee405-render-1920.jpg 1920w" sizes="(max-width:900px) 90vw, 42vw"
+               width="1920" height="1080" alt="Render of the robot from its own URDF, the arm leaning over a desk with the gripper square to a rotated cube." loading="lazy" decoding="async" style="object-position:40% 45%">
+        </picture>
+      </span>
+        </div>
+      </a>
       <a class="bundle reveal" href="projects/autonomous-drone.html">
         <div>
           <div class="project-head">
